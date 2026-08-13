@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vidoe Z-Pro — справка</title>
+<style>
+  :root{
+    --bg-0:#dfeeff;
+    --bg-1:#eef4fb;
+    --panel:#ffffff;
+    --ink:#16324f;
+    --ink-soft:#4c6480;
+    --line:#b9cfe6;
+    --accent:#2f6fbe;
+    --accent-light:#6fa3e0;
+    --accent-deep:#204d8a;
+    --ok:#22885a;
+    --warn:#c0392b;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Segoe UI', 'Segoe UI Variable', Tahoma, sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 15% 0%, rgba(255,255,255,.9), transparent 40%),
+      radial-gradient(circle at 85% 10%, rgba(255,255,255,.6), transparent 45%),
+      linear-gradient(180deg, var(--bg-0), var(--bg-1) 60%, #f7fafd 100%);
+    min-height:100vh;
+  }
+  a{color:var(--accent-deep);}
+
+  /* -------- shared glass surface -------- */
+  .glass{
+    background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(220,235,252,.62));
+    border:1px solid rgba(90,130,180,.45);
+    border-top:1px solid rgba(255,255,255,.95);
+    border-radius:14px;
+    box-shadow: 0 10px 30px rgba(30,60,100,.10), inset 0 1px 0 rgba(255,255,255,.6);
+  }
+
+  /* -------- top nav -------- */
+  nav{
+    position:sticky; top:0; z-index:20;
+    display:flex; align-items:center; gap:22px;
+    padding:14px 5vw;
+    background:rgba(238,244,251,.78);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid rgba(90,130,180,.35);
+  }
+  nav .brand{font-weight:700; font-size:18px; letter-spacing:.2px;}
+  nav .brand span{color:var(--accent-deep);}
+  nav .links{display:flex; gap:18px; margin-left:auto; font-size:14px;}
+  nav .links a{text-decoration:none; color:var(--ink-soft); font-weight:600;}
+  nav .links a:hover{color:var(--accent-deep);}
+
+  main{max-width:1080px; margin:0 auto; padding:0 5vw 90px;}
+
+  /* -------- hero -------- */
+  .hero{
+    margin-top:46px;
+    padding:46px 44px;
+    display:grid; gap:26px;
+    opacity:0; transform:translateY(14px);
+    animation:rise .7s ease forwards .05s;
+  }
+  @keyframes rise{to{opacity:1; transform:none;}}
+  .hero h1{margin:0; font-size:clamp(30px,4.2vw,44px); line-height:1.08; font-weight:700;}
+  .hero h1 em{font-style:normal; color:var(--accent-deep);}
+  .hero p.lead{margin:0; max-width:60ch; color:var(--ink-soft); font-size:16px; line-height:1.55;}
+
+  .lookup{
+    display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+    margin-top:6px;
+  }
+  .lookup input{
+    flex:1; min-width:220px;
+    font-family:'Consolas','Segoe UI',monospace;
+    font-size:18px; letter-spacing:.06em;
+    padding:13px 16px;
+    border-radius:10px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.85);
+    color:var(--ink);
+  }
+  .lookup input:focus{outline:2px solid var(--accent); outline-offset:1px;}
+  .lookup button{
+    padding:13px 18px; border-radius:10px; border:1px solid rgba(70,110,160,.6);
+    background:linear-gradient(180deg, #fff, var(--accent-light) 140%);
+    color:#0c2036; font-weight:700; cursor:pointer;
+  }
+  .hero-note{font-size:13px; color:var(--ink-soft);}
+
+  /* -------- section headers -------- */
+  section{margin-top:64px;}
+  .kicker{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-deep); font-weight:700; margin:0 0 6px;}
+  h2{margin:0 0 6px; font-size:26px;}
+  .section-lead{color:var(--ink-soft); margin:0 0 26px; max-width:70ch; line-height:1.55;}
+
+  /* -------- error code grid -------- */
+  .codes-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:16px;}
+  .code-card{
+    padding:20px 20px 18px;
+    display:flex; flex-direction:column; gap:10px;
+    transition:transform .18s ease, box-shadow .18s ease;
+    scroll-margin-top:90px;
+  }
+  .code-card:hover{transform:translateY(-3px); box-shadow:0 16px 34px rgba(30,60,100,.16), inset 0 1px 0 rgba(255,255,255,.6);}
+  .code-card.hit{outline:2px solid var(--accent); outline-offset:2px;}
+  .code-readout{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+  }
+  .code-readout .num{
+    font-family:'Consolas','Segoe UI',monospace;
+    font-size:22px; font-weight:700; letter-spacing:.05em;
+    color:var(--accent-deep);
+    background:rgba(47,111,190,.08);
+    border:1px solid rgba(47,111,190,.30);
+    border-radius:8px;
+    padding:4px 10px;
+  }
+  .copy-btn{
+    border:none; background:transparent; color:var(--ink-soft);
+    font-size:12px; cursor:pointer; font-weight:600;
+  }
+  .copy-btn:hover{color:var(--accent-deep);}
+  .code-title{font-weight:700; font-size:16px;}
+  .code-card p{margin:0; font-size:14px; line-height:1.5; color:var(--ink-soft);}
+  .code-card .fix{color:var(--ok); font-weight:600;}
+  .code-card .fix::before{content:"→ ";}
+
+  /* -------- hotkeys table -------- */
+  table.keys{width:100%; border-collapse:collapse; font-size:14px;}
+  table.keys th{text-align:left; color:var(--ink-soft); font-weight:600; padding:10px 12px; border-bottom:1px solid var(--line);}
+  table.keys td{padding:12px; border-bottom:1px solid rgba(90,130,180,.18);}
+  table.keys td.key{font-family:'Consolas',monospace; font-weight:700; color:var(--accent-deep); white-space:nowrap;}
+  table.keys tr:last-child td{border-bottom:none;}
+  .keys-wrap{padding:6px 10px;}
+
+  /* -------- apps grid -------- */
+  .apps-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); gap:14px;}
+  .app-card{padding:18px 18px 16px;}
+  .app-card h3{margin:0 0 6px; font-size:16px;}
+  .app-card p{margin:0; font-size:13px; color:var(--ink-soft); line-height:1.5;}
+
+  /* -------- folder tree -------- */
+  .tree{
+    font-family:'Consolas',monospace; font-size:14px; line-height:1.9;
+    padding:22px 26px;
+    white-space:pre;
+    overflow-x:auto;
+  }
+  .tree b{color:var(--accent-deep);}
+
+  footer{
+    margin-top:80px; padding:26px 5vw 40px;
+    text-align:center; font-size:13px; color:var(--ink-soft);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .hero{animation:none; opacity:1; transform:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">Vidoe <span>Z-Pro</span></div>
+  <div class="links">
+    <a href="#codes">Коды ошибок</a>
+    <a href="#keys">Управление</a>
+    <a href="#apps">Приложения</a>
+    <a href="#folders">Папки</a>
+  </div>
+</nav>
+
+<main>
+
+  <section class="hero glass">
+    <h1>Что-то пошло не так? <em>Найдите код и разберитесь.</em></h1>
+    <p class="lead">
+      Эта страница — справочник к плееру Vidoe Z-Pro: что означает код ошибки на экране,
+      как устроено управление, что умеет каждое встроенное приложение и куда класть файлы.
+    </p>
+    <div class="lookup">
+      <input id="lookup-input" type="text" placeholder="Введите код, например 3h464, или ключевое слово…" autocomplete="off">
+      <button id="lookup-btn" type="button">Найти</button>
+    </div>
+    <p class="hero-note" id="lookup-status">Совпадений: 12 из 12</p>
+  </section>
+
+  <section id="codes">
+    <p class="kicker">Диагностика</p>
+    <h2>Коды ошибок</h2>
+    <p class="section-lead">
+      Каждое сообщение об ошибке в Z-Pro показывает код вида <code>N h NNN</code>. Первая цифра и буква —
+      просто идентификатор, по нему ниже можно быстро найти причину и что сделать.
+    </p>
+    <div class="codes-grid" id="codes-grid"><!-- заполняется скриптом --></div>
+  </section>
+
+  <section id="keys">
+    <p class="kicker">Управление</p>
+    <h2>Горячие клавиши</h2>
+    <p class="section-lead">Работают во время просмотра каналов.</p>
+    <div class="glass keys-wrap">
+      <table class="keys">
+        <tr><th>Клавиша</th><th>Действие</th></tr>
+        <tr><td class="key">↑ / ↓</td><td>Переключить канал</td></tr>
+        <tr><td class="key">Пробел</td><td>Пауза / воспроизведение</td></tr>
+        <tr><td class="key">F1 / F2</td><td>Громкость тише / громче</td></tr>
+        <tr><td class="key">F3 / F4</td><td>Перемотка назад / вперёд на 10 сек</td></tr>
+        <tr><td class="key">F5</td><td>Выбрать конкретное видео из текущего канала</td></tr>
+        <tr><td class="key">I</td><td>Показать плашку: канал, видео, время</td></tr>
+        <tr><td class="key">M</td><td>Открыть или закрыть меню</td></tr>
+        <tr><td class="key">Esc / Backspace</td><td>Вернуться на предыдущий экран</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="apps">
+    <p class="kicker">Внутри меню</p>
+    <h2>Мини-приложения</h2>
+    <p class="section-lead">Открываются иконками в меню (клавиша <b>M</b>).</p>
+    <div class="apps-grid">
+      <div class="glass app-card"><h3>Данные и файлы</h3><p>Сколько весит папка, список видео, лимит хранилища 48 ГБ.</p></div>
+      <div class="glass app-card"><h3>Библиотека видео</h3><p>Импорт своих видео, переименование, удаление. Системные видео каналов можно удалить, но не переименовать.</p></div>
+      <div class="glass app-card"><h3>Настройки</h3><p>Обои, цвет виджетов, стиль оформления (Glass или Fluent), родительский контроль, сохранение.</p></div>
+      <div class="glass app-card"><h3>Браузер</h3><p>Несколько вкладок, история вперёд/назад, адресная строка.</p></div>
+      <div class="glass app-card"><h3>Игра «Змейка»</h3><p>Открывается прямо в окне приложения.</p></div>
+      <div class="glass app-card"><h3>Калькулятор</h3><p>Обычные вычисления: + − × ÷.</p></div>
+      <div class="glass app-card"><h3>Заметки</h3><p>Несколько отдельных заметок, автосохранение на лету.</p></div>
+      <div class="glass app-card"><h3>Таймер</h3><p>Пресеты 5/10/15/30 минут, пауза, сброс.</p></div>
+      <div class="glass app-card"><h3>Рисовалка</h3><p>Карандаш, линии, фигуры, заливка, отмена/повтор, сохранение в PNG.</p></div>
+      <div class="glass app-card"><h3>Музыка</h3><p>Плейлист из папки <code>music/</code>, автопереход к следующему треку.</p></div>
+    </div>
+  </section>
+
+  <section id="folders">
+    <p class="kicker">Устройство</p>
+    <h2>Структура папок</h2>
+    <p class="section-lead">Всё лежит рядом с самой программой.</p>
+    <div class="glass tree">vidoe/
+├── videos/       <b>видео каналов и импортированные файлы</b>
+├── icons/        <b>иконки .ico</b>
+├── wallpapers/   <b>обои для меню и настроек</b>
+├── games/        <b>zmeika.html</b>
+└── music/        <b>плейлист (.mp3 / .wav / .ogg / .flac)</b></div>
+  </section>
+
+</main>
+
+<footer>Vidoe Z-Pro — личный справочник проекта, не публичный релиз.</footer>
+
+<script>
+  const CODES = [
+    {code:"5h555", key:"critical", title:"Критическая ошибка", cause:"Программа столкнулась с непредвиденной внутренней проблемой.", fix:"Перезапустите Z-Pro. Если повторяется — запомните, что делали перед этим."},
+    {code:"3h464", key:"not_found", title:"Не найден файл или не удалось загрузить", cause:"Видео отсутствует, было перемещено или удалено вручную.", fix:"Проверьте, что файл всё ещё лежит в папке videos, и откройте его снова."},
+    {code:"1h210", key:"vlc_missing", title:"Видео-модуль (VLC) недоступен", cause:"На компьютере не установлен VLC media player, либо разрядность не совпадает с Python.", fix:"Установите 64-битный VLC media player с официального сайта."},
+    {code:"2h330", key:"import_failed", title:"Не удалось импортировать файл", cause:"Файл повреждён, слишком большой или нет прав на запись в videos.", fix:"Откройте файл в другом плеере для проверки и повторите импорт."},
+    {code:"4h480", key:"storage_full", title:"Превышен лимит хранилища", cause:"Папка проекта весит больше 48 ГБ.", fix:"Удалите старые видео в Библиотеке или сожмите их в 1080p."},
+    {code:"6h600", key:"rename_failed", title:"Не удалось переименовать файл", cause:"Такое имя уже занято, либо файл сейчас открыт в другой программе.", fix:"Закройте файл везде ещё и выберите другое имя."},
+    {code:"7h700", key:"delete_failed", title:"Не удалось удалить файл", cause:"Файл используется другой программой, либо папка защищена от записи.", fix:"Закройте файл в других программах и повторите."},
+    {code:"8h811", key:"network_unavailable", title:"Нет подключения к сети", cause:"Не удалось достучаться до интернета.", fix:"Часы и погода будут недоступны — остальное работает как обычно."},
+    {code:"9h905", key:"game_failed", title:"Не удалось запустить игру", cause:"Файл games/zmeika.html отсутствует, либо не установлен PyQtWebEngine.", fix:"Проверьте папку games и выполните pip install PyQtWebEngine."},
+    {code:"0h044", key:"browser_failed", title:"Не удалось загрузить браузер", cause:"Не установлен PyQtWebEngine, либо страница не грузится без сети.", fix:"Проверьте интернет-соединение и установку пакета."},
+    {code:"1h150", key:"settings_failed", title:"Не удалось сохранить настройки", cause:"Нет прав на запись в папку Temp, либо диск переполнен.", fix:"Проверьте свободное место и права доступа к папке Temp."},
+    {code:"2h280", key:"playback_failed", title:"Ошибка воспроизведения", cause:"Файл повреждён или в формате, который VLC не читает.", fix:"Попробуйте другой файл или переконвертируйте видео."},
+  ];
+
+  const grid = document.getElementById("codes-grid");
+  grid.innerHTML = CODES.map(c => `
+    <article class="glass code-card" id="${c.code}" data-search="${(c.code+' '+c.title+' '+c.cause).toLowerCase()}">
+      <div class="code-readout">
+        <span class="num">${c.code}</span>
+        <button class="copy-btn" type="button" data-copy="${c.code}">Копировать</button>
+      </div>
+      <div class="code-title">${c.title}</div>
+      <p>${c.cause}</p>
+      <p class="fix">${c.fix}</p>
+    </article>
+  `).join("");
+
+  grid.querySelectorAll(".copy-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const val = btn.getAttribute("data-copy");
+      navigator.clipboard?.writeText(val).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "Скопировано";
+        setTimeout(() => btn.textContent = old, 1200);
+      });
+    });
+  });
+
+  const input = document.getElementById("lookup-input");
+  const status = document.getElementById("lookup-status");
+  const cards = () => Array.from(grid.querySelectorAll(".code-card"));
+
+  function runFilter(){
+    const q = input.value.trim().toLowerCase();
+    let visible = 0;
+    cards().forEach(card => {
+      const match = !q || card.dataset.search.includes(q);
+      card.style.display = match ? "" : "none";
+      if (match) visible++;
+    });
+    status.textContent = `Совпадений: ${visible} из ${CODES.length}`;
+  }
+
+  input.addEventListener("input", runFilter);
+  document.getElementById("lookup-btn").addEventListener("click", () => {
+    const q = input.value.trim().toLowerCase().replace(/\s+/g,"");
+    const direct = CODES.find(c => c.code.toLowerCase() === q);
+    if (direct){
+      window.location.hash = direct.code;
+    }
+  });
+
+  function highlightFromHash(){
+    cards().forEach(c => c.classList.remove("hit"));
+    const id = decodeURIComponent(location.hash.replace("#",""));
+    if (!id) return;
+    const el = document.getElementById(id);
+    if (el){
+      el.classList.add("hit");
+      el.scrollIntoView({behavior:"smooth", block:"center"});
+    }
+  }
+  window.addEventListener("hashchange", highlightFromHash);
+  window.addEventListener("load", highlightFromHash);
+</script>
+
+</body>
+</html>
